@@ -1,0 +1,142 @@
+{
+ "cells": [
+  {
+   "cell_type": "code",
+   "execution_count": 1,
+   "id": "8632b764",
+   "metadata": {
+    "execution": {
+     "iopub.execute_input": "2026-03-03T14:45:46.633883Z",
+     "iopub.status.busy": "2026-03-03T14:45:46.633482Z",
+     "iopub.status.idle": "2026-03-03T14:45:46.757037Z",
+     "shell.execute_reply": "2026-03-03T14:45:46.755845Z"
+    },
+    "papermill": {
+     "duration": 0.13004,
+     "end_time": "2026-03-03T14:45:46.759498",
+     "exception": false,
+     "start_time": "2026-03-03T14:45:46.629458",
+     "status": "completed"
+    },
+    "tags": []
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "/kaggle/working\r\n"
+     ]
+    }
+   ],
+   "source": [
+    "!pwd"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 2,
+   "id": "cb5a4b15",
+   "metadata": {
+    "_cell_guid": "b1076dfc-b9ad-4769-8c92-a6c4dae69d19",
+    "_uuid": "8f2839f25d086af736a60e9eeb907d3b93b6e0e5",
+    "execution": {
+     "iopub.execute_input": "2026-03-03T14:45:46.765014Z",
+     "iopub.status.busy": "2026-03-03T14:45:46.763775Z",
+     "iopub.status.idle": "2026-03-03T14:46:05.161576Z",
+     "shell.execute_reply": "2026-03-03T14:46:05.158216Z"
+    },
+    "papermill": {
+     "duration": 18.402679,
+     "end_time": "2026-03-03T14:46:05.163688",
+     "exception": false,
+     "start_time": "2026-03-03T14:45:46.761009",
+     "status": "completed"
+    },
+    "tags": []
+   },
+   "outputs": [
+    {
+     "name": "stderr",
+     "output_type": "stream",
+     "text": [
+      "100%|██████████| 9.91M/9.91M [00:01<00:00, 6.90MB/s]\n",
+      "100%|██████████| 28.9k/28.9k [00:00<00:00, 161kB/s]\n",
+      "100%|██████████| 1.65M/1.65M [00:01<00:00, 1.56MB/s]\n",
+      "100%|██████████| 4.54k/4.54k [00:00<00:00, 4.03MB/s]"
+     ]
+    },
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Đã tải xong! Dữ liệu nằm trong thư mục: /kaggle/working/data\n"
+     ]
+    },
+    {
+     "name": "stderr",
+     "output_type": "stream",
+     "text": [
+      "\n"
+     ]
+    }
+   ],
+   "source": [
+    "import torchvision\n",
+    "import torchvision.transforms as transforms\n",
+    "import os \n",
+    "# Tải dữ liệu\n",
+    "mnist_data = torchvision.datasets.MNIST(\n",
+    "    root='./data',       # Thư mục sẽ chứa dữ liệu\n",
+    "    train=True,          # Tải tập Train (60,000 ảnh)\n",
+    "    download=True,       # Tự động tải nếu chưa có\n",
+    "    transform=transforms.ToTensor() # Chuyển ảnh thành Tensor (0-1) để dùng trong AI\n",
+    ")\n",
+    "\n",
+    "print(f\"Đã tải xong! Dữ liệu nằm trong thư mục: {os.path.abspath('./data')}\")"
+   ]
+  }
+ ],
+ "metadata": {
+  "kaggle": {
+   "accelerator": "none",
+   "dataSources": [],
+   "dockerImageVersionId": 31286,
+   "isGpuEnabled": false,
+   "isInternetEnabled": true,
+   "language": "python",
+   "sourceType": "notebook"
+  },
+  "kernelspec": {
+   "display_name": "Python 3",
+   "language": "python",
+   "name": "python3"
+  },
+  "language_info": {
+   "codemirror_mode": {
+    "name": "ipython",
+    "version": 3
+   },
+   "file_extension": ".py",
+   "mimetype": "text/x-python",
+   "name": "python",
+   "nbconvert_exporter": "python",
+   "pygments_lexer": "ipython3",
+   "version": "3.12.12"
+  },
+  "papermill": {
+   "default_parameters": {},
+   "duration": 23.379773,
+   "end_time": "2026-03-03T14:46:06.389101",
+   "environment_variables": {},
+   "exception": null,
+   "input_path": "__notebook__.ipynb",
+   "output_path": "__notebook__.ipynb",
+   "parameters": {},
+   "start_time": "2026-03-03T14:45:43.009328",
+   "version": "2.6.0"
+  }
+ },
+ "nbformat": 4,
+ "nbformat_minor": 5
+}
