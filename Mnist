@@ -3,19 +3,19 @@
   {
    "cell_type": "code",
    "execution_count": 1,
-   "id": "8632b764",
+   "id": "a194c890",
    "metadata": {
     "execution": {
-     "iopub.execute_input": "2026-03-03T14:45:46.633883Z",
-     "iopub.status.busy": "2026-03-03T14:45:46.633482Z",
-     "iopub.status.idle": "2026-03-03T14:45:46.757037Z",
-     "shell.execute_reply": "2026-03-03T14:45:46.755845Z"
+     "iopub.execute_input": "2026-03-03T17:15:28.497160Z",
+     "iopub.status.busy": "2026-03-03T17:15:28.496502Z",
+     "iopub.status.idle": "2026-03-03T17:15:28.614162Z",
+     "shell.execute_reply": "2026-03-03T17:15:28.613482Z"
     },
     "papermill": {
-     "duration": 0.13004,
-     "end_time": "2026-03-03T14:45:46.759498",
+     "duration": 0.124541,
+     "end_time": "2026-03-03T17:15:28.615938",
      "exception": false,
-     "start_time": "2026-03-03T14:45:46.629458",
+     "start_time": "2026-03-03T17:15:28.491397",
      "status": "completed"
     },
     "tags": []
@@ -36,21 +36,21 @@
   {
    "cell_type": "code",
    "execution_count": 2,
-   "id": "cb5a4b15",
+   "id": "402900ed",
    "metadata": {
     "_cell_guid": "b1076dfc-b9ad-4769-8c92-a6c4dae69d19",
     "_uuid": "8f2839f25d086af736a60e9eeb907d3b93b6e0e5",
     "execution": {
-     "iopub.execute_input": "2026-03-03T14:45:46.765014Z",
-     "iopub.status.busy": "2026-03-03T14:45:46.763775Z",
-     "iopub.status.idle": "2026-03-03T14:46:05.161576Z",
-     "shell.execute_reply": "2026-03-03T14:46:05.158216Z"
+     "iopub.execute_input": "2026-03-03T17:15:28.621340Z",
+     "iopub.status.busy": "2026-03-03T17:15:28.621086Z",
+     "iopub.status.idle": "2026-03-03T17:15:46.963863Z",
+     "shell.execute_reply": "2026-03-03T17:15:46.962740Z"
     },
     "papermill": {
-     "duration": 18.402679,
-     "end_time": "2026-03-03T14:46:05.163688",
+     "duration": 18.347379,
+     "end_time": "2026-03-03T17:15:46.965528",
      "exception": false,
-     "start_time": "2026-03-03T14:45:46.761009",
+     "start_time": "2026-03-03T17:15:28.618149",
      "status": "completed"
     },
     "tags": []
@@ -60,10 +60,10 @@
      "name": "stderr",
      "output_type": "stream",
      "text": [
-      "100%|██████████| 9.91M/9.91M [00:01<00:00, 6.90MB/s]\n",
-      "100%|██████████| 28.9k/28.9k [00:00<00:00, 161kB/s]\n",
-      "100%|██████████| 1.65M/1.65M [00:01<00:00, 1.56MB/s]\n",
-      "100%|██████████| 4.54k/4.54k [00:00<00:00, 4.03MB/s]"
+      "100%|██████████| 9.91M/9.91M [00:02<00:00, 4.42MB/s]\n",
+      "100%|██████████| 28.9k/28.9k [00:00<00:00, 132kB/s]\n",
+      "100%|██████████| 1.65M/1.65M [00:01<00:00, 1.27MB/s]\n",
+      "100%|██████████| 4.54k/4.54k [00:00<00:00, 10.6MB/s]"
      ]
     },
     {
@@ -84,6 +84,7 @@
    "source": [
     "import torchvision\n",
     "import torchvision.transforms as transforms\n",
+    "import torch \n",
     "import os \n",
     "# Tải dữ liệu\n",
     "mnist_data = torchvision.datasets.MNIST(\n",
@@ -95,14 +96,658 @@
     "\n",
     "print(f\"Đã tải xong! Dữ liệu nằm trong thư mục: {os.path.abspath('./data')}\")"
    ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 3,
+   "id": "b8658027",
+   "metadata": {
+    "execution": {
+     "iopub.execute_input": "2026-03-03T17:15:46.973618Z",
+     "iopub.status.busy": "2026-03-03T17:15:46.973072Z",
+     "iopub.status.idle": "2026-03-03T17:15:47.157182Z",
+     "shell.execute_reply": "2026-03-03T17:15:47.156475Z"
+    },
+    "papermill": {
+     "duration": 0.189965,
+     "end_time": "2026-03-03T17:15:47.158802",
+     "exception": false,
+     "start_time": "2026-03-03T17:15:46.968837",
+     "status": "completed"
+    },
+    "tags": []
+   },
+   "outputs": [
+    {
+     "data": {
+      "image/png": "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vjz4urKy0iUkJLgnn3wyOK2oqMj5fD63dOlSgw5rxo/3g3POjRs3zg0fPtykHyuHDh1yklxOTo5z7uTffePGjd2yZcuCy3z22WdOksvNzbVqs9r9eD8459wNN9zg7r33XrumzkOtPwM6fvy4tmzZorS0tOC0Bg0aKC0tTbm5uYad2di1a5eSkpLUsWNH3X777dq7d691S6by8/NVWFgYcnz4/X6lpKRclMdHdna2WrdurS5dumjSpEk6fPiwdUvVKhAISJLi4uIkSVu2bNGJEydCjoeuXbuqffv29fp4+PF++MFrr72mli1bqnv37poxY4aOHj1q0d4Z1bqnYf/YN998o4qKCsXHx4dMj4+P1+eff27UlY2UlBQtWrRIXbp0UUFBgR599FFdf/31+vTTTxUdHW3dnonCwkJJqvL4+GHexWLo0KG6+eablZycrD179ujBBx9Uenq6cnNz1bBhQ+v2Iq6yslL33Xef+vXrp+7du0s6eTw0adJEsbGxIcvW5+Ohqv0gSb/5zW/UoUMHJSUlaceOHfrjH/+ovLw8vf3224bdhqr1AYT/l56eHvy5R48eSklJUYcOHfTmm2/qrrvuMuwMtcHo0aODP19zzTXq0aOHOnXqpOzsbA0aNMiws+qRkZGhTz/99KK4Dno2Z9oPEyZMCP58zTXXKDExUYMGDdKePXvUqVOnmm6zSrX+LbiWLVuqYcOGp93FcvDgQSUkJBh1VTvExsbqyiuv1O7du61bMfPDMcDxcbqOHTuqZcuW9fL4mDx5slavXq33338/5PvDEhISdPz4cRUVFYUsX1+PhzPth6qkpKRIUq06Hmp9ADVp0kS9e/dWVlZWcFplZaWysrKUmppq2Jm9I0eOaM+ePUpMTLRuxUxycrISEhJCjo/i4mJt2rTpoj8+9u/fr8OHD9er48M5p8mTJ2v58uVav369kpOTQ+b37t1bjRs3Djke8vLytHfv3np1PJxrP1Rl+/btklS7jgfruyDOx+uvv+58Pp9btGiR27lzp5swYYKLjY11hYWF1q3VqD/84Q8uOzvb5efnuw8//NClpaW5li1bukOHDlm3Vq1KSkrctm3b3LZt25wk9/TTT7tt27a5L7/80jnn3Jw5c1xsbKxbuXKl27Fjhxs+fLhLTk52x44dM+48ss62H0pKStz999/vcnNzXX5+vlu3bp279tpr3RVXXOHKysqsW4+YSZMmOb/f77Kzs11BQUFwHD16NLjMxIkTXfv27d369evd5s2bXWpqqktNTTXsOvLOtR92797t/vznP7vNmze7/Px8t3LlStexY0fXv39/485D1YkAcs655557zrVv3941adLE9e3b123cuNG6pRp32223ucTERNekSRPXpk0bd9ttt7ndu3dbt1Xt3n//fSfptDFu3Djn3MlbsR955BEXHx/vfD6fGzRokMvLy7NtuhqcbT8cPXrUDR482LVq1co1btzYdejQwd1999317j9pVf35JbmFCxcGlzl27Ji755573GWXXeYuueQSN3LkSFdQUGDXdDU4137Yu3ev69+/v4uLi3M+n8917tzZTZ8+3QUCAdvGf4TvAwIAmKj114AAAPUTAQQAMEEAAQBMEEAAABMEEADABAEEADBBAAEATBBAAAATBBAAwAQBBAAwQQABAEz8L5hPhNLvGHP5AAAAAElFTkSuQmCC\n",
+      "text/plain": [
+       "<Figure size 640x480 with 1 Axes>"
+      ]
+     },
+     "metadata": {},
+     "output_type": "display_data"
+    }
+   ],
+   "source": [
+    "import matplotlib.pyplot as plt\n",
+    "\n",
+    "# Lấy ra 1 mẫu dữ liệu (ảnh và nhãn)\n",
+    "image, label = mnist_data[0] \n",
+    "\n",
+    "# Vì torchvision trả về Tensor (C, H, W), ta cần chuyển về (H, W) để vẽ\n",
+    "plt.imshow(image.squeeze(), cmap='gray')\n",
+    "plt.title(f\"Nhãn: {label}\")\n",
+    "plt.show()"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 4,
+   "id": "ef95f49d",
+   "metadata": {
+    "execution": {
+     "iopub.execute_input": "2026-03-03T17:15:47.167113Z",
+     "iopub.status.busy": "2026-03-03T17:15:47.166566Z",
+     "iopub.status.idle": "2026-03-03T17:15:47.170217Z",
+     "shell.execute_reply": "2026-03-03T17:15:47.169570Z"
+    },
+    "papermill": {
+     "duration": 0.009176,
+     "end_time": "2026-03-03T17:15:47.171701",
+     "exception": false,
+     "start_time": "2026-03-03T17:15:47.162525",
+     "status": "completed"
+    },
+    "tags": []
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "torch.Size([1, 28, 28])\n"
+     ]
+    }
+   ],
+   "source": [
+    "print(image.shape)\n",
+    "# print(image[0])\n",
+    "# print(large_tensor)\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 5,
+   "id": "1f79e8aa",
+   "metadata": {
+    "execution": {
+     "iopub.execute_input": "2026-03-03T17:15:47.179287Z",
+     "iopub.status.busy": "2026-03-03T17:15:47.178801Z",
+     "iopub.status.idle": "2026-03-03T17:15:47.192970Z",
+     "shell.execute_reply": "2026-03-03T17:15:47.192293Z"
+    },
+    "papermill": {
+     "duration": 0.019408,
+     "end_time": "2026-03-03T17:15:47.194274",
+     "exception": false,
+     "start_time": "2026-03-03T17:15:47.174866",
+     "status": "completed"
+    },
+    "tags": []
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "45000 15000\n"
+     ]
+    }
+   ],
+   "source": [
+    "from torch.utils.data import random_split\n",
+    "import torchvision\n",
+    "# 1. Kích thước tập dữ liệu\n",
+    "total_size = len(mnist_data)\n",
+    "\n",
+    "# 2. Định nghĩa số lượng Train / Test. Ví dụ 75% cho train\n",
+    "train_size = int(0.75 * total_size)\n",
+    "test_size = total_size - train_size \n",
+    "\n",
+    "# 3. Phân tách\n",
+    "train_dataset, test_dataset = random_split(\n",
+    "    mnist_data, \n",
+    "    [train_size, test_size],\n",
+    ")\n",
+    "print(len(train_dataset) , len(test_dataset))"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 6,
+   "id": "66575b5f",
+   "metadata": {
+    "execution": {
+     "iopub.execute_input": "2026-03-03T17:15:47.203423Z",
+     "iopub.status.busy": "2026-03-03T17:15:47.202964Z",
+     "iopub.status.idle": "2026-03-03T17:15:47.207722Z",
+     "shell.execute_reply": "2026-03-03T17:15:47.207061Z"
+    },
+    "papermill": {
+     "duration": 0.010744,
+     "end_time": "2026-03-03T17:15:47.208974",
+     "exception": false,
+     "start_time": "2026-03-03T17:15:47.198230",
+     "status": "completed"
+    },
+    "tags": []
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Writing model.py\n"
+     ]
+    }
+   ],
+   "source": [
+    "%%writefile model.py\n",
+    "import torch\n",
+    "import torch.nn as nn\n",
+    "import torch.nn.functional as F\n",
+    "\n",
+    "class SimpleCNN(nn.Module): \n",
+    "    def __init__(self) : \n",
+    "        super(SimpleCNN,self).__init__()\n",
+    "        self.convolution1 = nn.Conv2d(in_channels=1 , out_channels = 32 , kernel_size=3 , padding=1)\n",
+    "        self.average_pool1 = nn.AvgPool2d(kernel_size=2 , stride = 2 )\n",
+    "        self.fully_connected = nn.Linear(32*14*14,10) \n",
+    "    def forward(self,x):\n",
+    "        x = self.average_pool1(self.convolution1(x))\n",
+    "        x = x.view(-1,32*14*14)\n",
+    "        x = self.fully_connected(x) \n",
+    "        return x \n",
+    "if __name__ == '__main__' :\n",
+    "    model = SimpleCNN() \n",
+    "    print(model) "
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 7,
+   "id": "9fff7226",
+   "metadata": {
+    "execution": {
+     "iopub.execute_input": "2026-03-03T17:15:47.216676Z",
+     "iopub.status.busy": "2026-03-03T17:15:47.216217Z",
+     "iopub.status.idle": "2026-03-03T17:15:50.099097Z",
+     "shell.execute_reply": "2026-03-03T17:15:50.098396Z"
+    },
+    "papermill": {
+     "duration": 2.889169,
+     "end_time": "2026-03-03T17:15:50.101483",
+     "exception": false,
+     "start_time": "2026-03-03T17:15:47.212314",
+     "status": "completed"
+    },
+    "tags": []
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "SimpleCNN(\r\n",
+      "  (convolution1): Conv2d(1, 32, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))\r\n",
+      "  (average_pool1): AvgPool2d(kernel_size=2, stride=2, padding=0)\r\n",
+      "  (fully_connected): Linear(in_features=6272, out_features=10, bias=True)\r\n",
+      ")\r\n"
+     ]
+    }
+   ],
+   "source": [
+    "!python model.py"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 8,
+   "id": "36cd79a7",
+   "metadata": {
+    "execution": {
+     "iopub.execute_input": "2026-03-03T17:15:50.110479Z",
+     "iopub.status.busy": "2026-03-03T17:15:50.109723Z",
+     "iopub.status.idle": "2026-03-03T17:15:50.116070Z",
+     "shell.execute_reply": "2026-03-03T17:15:50.115218Z"
+    },
+    "papermill": {
+     "duration": 0.012451,
+     "end_time": "2026-03-03T17:15:50.117538",
+     "exception": false,
+     "start_time": "2026-03-03T17:15:50.105087",
+     "status": "completed"
+    },
+    "tags": []
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Writing train.py\n"
+     ]
+    }
+   ],
+   "source": [
+    "%%writefile train.py\n",
+    "import torch  \n",
+    "from model import SimpleCNN \n",
+    "import torch\n",
+    "import torch.nn as nn\n",
+    "import torch.optim as optim\n",
+    "import torchvision\n",
+    "import torchvision.transforms as transforms\n",
+    "def train():\n",
+    "    # 1. Device configuration\n",
+    "    device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')\n",
+    "    print(f\"Using device: {device}\")\n",
+    "    \n",
+    "    batch_size = 64\n",
+    "    learning_rate = 0.001\n",
+    "    num_epochs = 20\n",
+    "\n",
+    "    # 3. Data loading (MNIST)\n",
+    "    # We use a transform to normalize the data\n",
+    "    transform = transforms.Compose([\n",
+    "        transforms.ToTensor(),\n",
+    "        transforms.Normalize((0.1307,), (0.3081,)) # Mean and Std Dev for MNIST\n",
+    "    ])\n",
+    "\n",
+    "    # Download and load training data\n",
+    "    train_dataset = torchvision.datasets.MNIST(root='./data', \n",
+    "                                               train=True, \n",
+    "                                               transform=transform,  \n",
+    "                                               download=True)\n",
+    "\n",
+    "    train_loader = torch.utils.data.DataLoader(dataset=train_dataset, \n",
+    "                                               batch_size=batch_size, \n",
+    "                                               shuffle=True)\n",
+    "\n",
+    "    # 4. Initialize Model, Loss, and Optimizer\n",
+    "    model = SimpleCNN().to(device)\n",
+    "    criterion = nn.CrossEntropyLoss()\n",
+    "    optimizer = optim.Adam(model.parameters(), lr=learning_rate)\n",
+    "\n",
+    "    # 5. Training Loop\n",
+    "    total_step = len(train_loader)\n",
+    "    for epoch in range(num_epochs):\n",
+    "        for i, (images, labels) in enumerate(train_loader):\n",
+    "            # Move tensors to the configured device\n",
+    "            images = images.to(device)\n",
+    "            labels = labels.to(device)\n",
+    "\n",
+    "            # Forward pass\n",
+    "            outputs = model(images)\n",
+    "            loss = criterion(outputs, labels)\n",
+    "\n",
+    "            # Backward and optimize\n",
+    "            optimizer.zero_grad()\n",
+    "            loss.backward()\n",
+    "            optimizer.step()\n",
+    "\n",
+    "            if (i+1) % 100 == 0:\n",
+    "                print(f'Epoch [{epoch+1}/{num_epochs}], Step [{i+1}/{total_step}], Loss: {loss.item():.4f}')\n",
+    "\n",
+    "    print('Finished Training')\n",
+    "    \n",
+    "    # Save the model checkpoint\n",
+    "    torch.save(model.state_dict(), 'model.ckpt')\n",
+    "    print(\"Model saved to model.ckpt\")\n",
+    "if __name__ == '__main__': \n",
+    "    train()"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 9,
+   "id": "19929e2e",
+   "metadata": {
+    "execution": {
+     "iopub.execute_input": "2026-03-03T17:15:50.125565Z",
+     "iopub.status.busy": "2026-03-03T17:15:50.124962Z",
+     "iopub.status.idle": "2026-03-03T17:19:56.392833Z",
+     "shell.execute_reply": "2026-03-03T17:19:56.391839Z"
+    },
+    "papermill": {
+     "duration": 246.273671,
+     "end_time": "2026-03-03T17:19:56.394658",
+     "exception": false,
+     "start_time": "2026-03-03T17:15:50.120987",
+     "status": "completed"
+    },
+    "tags": []
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Using device: cuda\r\n",
+      "Epoch [1/20], Step [100/938], Loss: 0.4831\r\n",
+      "Epoch [1/20], Step [200/938], Loss: 0.1412\r\n",
+      "Epoch [1/20], Step [300/938], Loss: 0.3510\r\n",
+      "Epoch [1/20], Step [400/938], Loss: 0.3459\r\n",
+      "Epoch [1/20], Step [500/938], Loss: 0.5531\r\n",
+      "Epoch [1/20], Step [600/938], Loss: 0.6642\r\n",
+      "Epoch [1/20], Step [700/938], Loss: 0.4806\r\n",
+      "Epoch [1/20], Step [800/938], Loss: 0.5577\r\n",
+      "Epoch [1/20], Step [900/938], Loss: 0.3172\r\n",
+      "Epoch [2/20], Step [100/938], Loss: 0.1952\r\n",
+      "Epoch [2/20], Step [200/938], Loss: 0.3298\r\n",
+      "Epoch [2/20], Step [300/938], Loss: 0.3700\r\n",
+      "Epoch [2/20], Step [400/938], Loss: 0.1981\r\n",
+      "Epoch [2/20], Step [500/938], Loss: 0.3091\r\n",
+      "Epoch [2/20], Step [600/938], Loss: 0.3064\r\n",
+      "Epoch [2/20], Step [700/938], Loss: 0.3201\r\n",
+      "Epoch [2/20], Step [800/938], Loss: 0.3392\r\n",
+      "Epoch [2/20], Step [900/938], Loss: 0.2124\r\n",
+      "Epoch [3/20], Step [100/938], Loss: 0.2683\r\n",
+      "Epoch [3/20], Step [200/938], Loss: 0.2041\r\n",
+      "Epoch [3/20], Step [300/938], Loss: 0.3503\r\n",
+      "Epoch [3/20], Step [400/938], Loss: 0.5619\r\n",
+      "Epoch [3/20], Step [500/938], Loss: 0.2977\r\n",
+      "Epoch [3/20], Step [600/938], Loss: 0.1999\r\n",
+      "Epoch [3/20], Step [700/938], Loss: 0.0753\r\n",
+      "Epoch [3/20], Step [800/938], Loss: 0.2179\r\n",
+      "Epoch [3/20], Step [900/938], Loss: 0.0990\r\n",
+      "Epoch [4/20], Step [100/938], Loss: 0.2981\r\n",
+      "Epoch [4/20], Step [200/938], Loss: 0.2802\r\n",
+      "Epoch [4/20], Step [300/938], Loss: 0.2953\r\n",
+      "Epoch [4/20], Step [400/938], Loss: 0.1750\r\n",
+      "Epoch [4/20], Step [500/938], Loss: 0.3728\r\n",
+      "Epoch [4/20], Step [600/938], Loss: 0.1234\r\n",
+      "Epoch [4/20], Step [700/938], Loss: 0.3568\r\n",
+      "Epoch [4/20], Step [800/938], Loss: 0.2271\r\n",
+      "Epoch [4/20], Step [900/938], Loss: 0.3265\r\n",
+      "Epoch [5/20], Step [100/938], Loss: 0.3574\r\n",
+      "Epoch [5/20], Step [200/938], Loss: 0.3218\r\n",
+      "Epoch [5/20], Step [300/938], Loss: 0.3408\r\n",
+      "Epoch [5/20], Step [400/938], Loss: 0.3339\r\n",
+      "Epoch [5/20], Step [500/938], Loss: 0.3033\r\n",
+      "Epoch [5/20], Step [600/938], Loss: 0.3617\r\n",
+      "Epoch [5/20], Step [700/938], Loss: 0.2431\r\n",
+      "Epoch [5/20], Step [800/938], Loss: 0.1542\r\n",
+      "Epoch [5/20], Step [900/938], Loss: 0.2130\r\n",
+      "Epoch [6/20], Step [100/938], Loss: 0.4044\r\n",
+      "Epoch [6/20], Step [200/938], Loss: 0.2294\r\n",
+      "Epoch [6/20], Step [300/938], Loss: 0.1424\r\n",
+      "Epoch [6/20], Step [400/938], Loss: 0.1083\r\n",
+      "Epoch [6/20], Step [500/938], Loss: 0.1496\r\n",
+      "Epoch [6/20], Step [600/938], Loss: 0.2090\r\n",
+      "Epoch [6/20], Step [700/938], Loss: 0.1997\r\n",
+      "Epoch [6/20], Step [800/938], Loss: 0.3624\r\n",
+      "Epoch [6/20], Step [900/938], Loss: 0.2860\r\n",
+      "Epoch [7/20], Step [100/938], Loss: 0.1839\r\n",
+      "Epoch [7/20], Step [200/938], Loss: 0.2523\r\n",
+      "Epoch [7/20], Step [300/938], Loss: 0.1175\r\n",
+      "Epoch [7/20], Step [400/938], Loss: 0.1746\r\n",
+      "Epoch [7/20], Step [500/938], Loss: 0.1987\r\n",
+      "Epoch [7/20], Step [600/938], Loss: 0.3956\r\n",
+      "Epoch [7/20], Step [700/938], Loss: 0.3544\r\n",
+      "Epoch [7/20], Step [800/938], Loss: 0.2440\r\n",
+      "Epoch [7/20], Step [900/938], Loss: 0.3504\r\n",
+      "Epoch [8/20], Step [100/938], Loss: 0.1733\r\n",
+      "Epoch [8/20], Step [200/938], Loss: 0.3212\r\n",
+      "Epoch [8/20], Step [300/938], Loss: 0.1763\r\n",
+      "Epoch [8/20], Step [400/938], Loss: 0.2895\r\n",
+      "Epoch [8/20], Step [500/938], Loss: 0.2607\r\n",
+      "Epoch [8/20], Step [600/938], Loss: 0.3177\r\n",
+      "Epoch [8/20], Step [700/938], Loss: 0.2104\r\n",
+      "Epoch [8/20], Step [800/938], Loss: 0.3599\r\n",
+      "Epoch [8/20], Step [900/938], Loss: 0.1997\r\n",
+      "Epoch [9/20], Step [100/938], Loss: 0.1717\r\n",
+      "Epoch [9/20], Step [200/938], Loss: 0.3674\r\n",
+      "Epoch [9/20], Step [300/938], Loss: 0.1743\r\n",
+      "Epoch [9/20], Step [400/938], Loss: 0.4068\r\n",
+      "Epoch [9/20], Step [500/938], Loss: 0.0999\r\n",
+      "Epoch [9/20], Step [600/938], Loss: 0.3585\r\n",
+      "Epoch [9/20], Step [700/938], Loss: 0.2239\r\n",
+      "Epoch [9/20], Step [800/938], Loss: 0.1932\r\n",
+      "Epoch [9/20], Step [900/938], Loss: 0.2254\r\n",
+      "Epoch [10/20], Step [100/938], Loss: 0.1569\r\n",
+      "Epoch [10/20], Step [200/938], Loss: 0.2154\r\n",
+      "Epoch [10/20], Step [300/938], Loss: 0.1789\r\n",
+      "Epoch [10/20], Step [400/938], Loss: 0.2027\r\n",
+      "Epoch [10/20], Step [500/938], Loss: 0.1758\r\n",
+      "Epoch [10/20], Step [600/938], Loss: 0.4517\r\n",
+      "Epoch [10/20], Step [700/938], Loss: 0.1960\r\n",
+      "Epoch [10/20], Step [800/938], Loss: 0.1329\r\n",
+      "Epoch [10/20], Step [900/938], Loss: 0.2342\r\n",
+      "Epoch [11/20], Step [100/938], Loss: 0.0982\r\n",
+      "Epoch [11/20], Step [200/938], Loss: 0.0989\r\n",
+      "Epoch [11/20], Step [300/938], Loss: 0.4141\r\n",
+      "Epoch [11/20], Step [400/938], Loss: 0.2797\r\n",
+      "Epoch [11/20], Step [500/938], Loss: 0.1735\r\n",
+      "Epoch [11/20], Step [600/938], Loss: 0.2158\r\n",
+      "Epoch [11/20], Step [700/938], Loss: 0.2864\r\n",
+      "Epoch [11/20], Step [800/938], Loss: 0.1034\r\n",
+      "Epoch [11/20], Step [900/938], Loss: 0.2154\r\n",
+      "Epoch [12/20], Step [100/938], Loss: 0.1262\r\n",
+      "Epoch [12/20], Step [200/938], Loss: 0.1748\r\n",
+      "Epoch [12/20], Step [300/938], Loss: 0.2072\r\n",
+      "Epoch [12/20], Step [400/938], Loss: 0.2435\r\n",
+      "Epoch [12/20], Step [500/938], Loss: 0.1872\r\n",
+      "Epoch [12/20], Step [600/938], Loss: 0.3426\r\n",
+      "Epoch [12/20], Step [700/938], Loss: 0.2588\r\n",
+      "Epoch [12/20], Step [800/938], Loss: 0.4303\r\n",
+      "Epoch [12/20], Step [900/938], Loss: 0.2144\r\n",
+      "Epoch [13/20], Step [100/938], Loss: 0.2573\r\n",
+      "Epoch [13/20], Step [200/938], Loss: 0.2665\r\n",
+      "Epoch [13/20], Step [300/938], Loss: 0.2065\r\n",
+      "Epoch [13/20], Step [400/938], Loss: 0.1554\r\n",
+      "Epoch [13/20], Step [500/938], Loss: 0.2849\r\n",
+      "Epoch [13/20], Step [600/938], Loss: 0.1332\r\n",
+      "Epoch [13/20], Step [700/938], Loss: 0.1631\r\n",
+      "Epoch [13/20], Step [800/938], Loss: 0.2602\r\n",
+      "Epoch [13/20], Step [900/938], Loss: 0.3606\r\n",
+      "Epoch [14/20], Step [100/938], Loss: 0.1001\r\n",
+      "Epoch [14/20], Step [200/938], Loss: 0.3710\r\n",
+      "Epoch [14/20], Step [300/938], Loss: 0.1322\r\n",
+      "Epoch [14/20], Step [400/938], Loss: 0.0768\r\n",
+      "Epoch [14/20], Step [500/938], Loss: 0.2419\r\n",
+      "Epoch [14/20], Step [600/938], Loss: 0.3045\r\n",
+      "Epoch [14/20], Step [700/938], Loss: 0.2201\r\n",
+      "Epoch [14/20], Step [800/938], Loss: 0.2812\r\n",
+      "Epoch [14/20], Step [900/938], Loss: 0.2721\r\n",
+      "Epoch [15/20], Step [100/938], Loss: 0.1320\r\n",
+      "Epoch [15/20], Step [200/938], Loss: 0.2237\r\n",
+      "Epoch [15/20], Step [300/938], Loss: 0.2421\r\n",
+      "Epoch [15/20], Step [400/938], Loss: 0.1937\r\n",
+      "Epoch [15/20], Step [500/938], Loss: 0.1923\r\n",
+      "Epoch [15/20], Step [600/938], Loss: 0.0893\r\n",
+      "Epoch [15/20], Step [700/938], Loss: 0.3588\r\n",
+      "Epoch [15/20], Step [800/938], Loss: 0.4132\r\n",
+      "Epoch [15/20], Step [900/938], Loss: 0.2566\r\n",
+      "Epoch [16/20], Step [100/938], Loss: 0.2342\r\n",
+      "Epoch [16/20], Step [200/938], Loss: 0.2744\r\n",
+      "Epoch [16/20], Step [300/938], Loss: 0.2661\r\n",
+      "Epoch [16/20], Step [400/938], Loss: 0.0841\r\n",
+      "Epoch [16/20], Step [500/938], Loss: 0.2283\r\n",
+      "Epoch [16/20], Step [600/938], Loss: 0.1287\r\n",
+      "Epoch [16/20], Step [700/938], Loss: 0.5215\r\n",
+      "Epoch [16/20], Step [800/938], Loss: 0.2990\r\n",
+      "Epoch [16/20], Step [900/938], Loss: 0.2241\r\n",
+      "Epoch [17/20], Step [100/938], Loss: 0.2843\r\n",
+      "Epoch [17/20], Step [200/938], Loss: 0.3059\r\n",
+      "Epoch [17/20], Step [300/938], Loss: 0.2400\r\n",
+      "Epoch [17/20], Step [400/938], Loss: 0.1442\r\n",
+      "Epoch [17/20], Step [500/938], Loss: 0.2569\r\n",
+      "Epoch [17/20], Step [600/938], Loss: 0.1254\r\n",
+      "Epoch [17/20], Step [700/938], Loss: 0.1318\r\n",
+      "Epoch [17/20], Step [800/938], Loss: 0.3270\r\n",
+      "Epoch [17/20], Step [900/938], Loss: 0.3309\r\n",
+      "Epoch [18/20], Step [100/938], Loss: 0.1673\r\n",
+      "Epoch [18/20], Step [200/938], Loss: 0.3152\r\n",
+      "Epoch [18/20], Step [300/938], Loss: 0.1122\r\n",
+      "Epoch [18/20], Step [400/938], Loss: 0.0941\r\n",
+      "Epoch [18/20], Step [500/938], Loss: 0.2007\r\n",
+      "Epoch [18/20], Step [600/938], Loss: 0.1178\r\n",
+      "Epoch [18/20], Step [700/938], Loss: 0.2043\r\n",
+      "Epoch [18/20], Step [800/938], Loss: 0.2719\r\n",
+      "Epoch [18/20], Step [900/938], Loss: 0.2227\r\n",
+      "Epoch [19/20], Step [100/938], Loss: 0.2355\r\n",
+      "Epoch [19/20], Step [200/938], Loss: 0.2148\r\n",
+      "Epoch [19/20], Step [300/938], Loss: 0.1143\r\n",
+      "Epoch [19/20], Step [400/938], Loss: 0.2941\r\n",
+      "Epoch [19/20], Step [500/938], Loss: 0.1496\r\n",
+      "Epoch [19/20], Step [600/938], Loss: 0.1848\r\n",
+      "Epoch [19/20], Step [700/938], Loss: 0.1825\r\n",
+      "Epoch [19/20], Step [800/938], Loss: 0.1989\r\n",
+      "Epoch [19/20], Step [900/938], Loss: 0.3312\r\n",
+      "Epoch [20/20], Step [100/938], Loss: 0.1296\r\n",
+      "Epoch [20/20], Step [200/938], Loss: 0.1775\r\n",
+      "Epoch [20/20], Step [300/938], Loss: 0.2284\r\n",
+      "Epoch [20/20], Step [400/938], Loss: 0.2134\r\n",
+      "Epoch [20/20], Step [500/938], Loss: 0.2313\r\n",
+      "Epoch [20/20], Step [600/938], Loss: 0.4236\r\n",
+      "Epoch [20/20], Step [700/938], Loss: 0.2072\r\n",
+      "Epoch [20/20], Step [800/938], Loss: 0.3899\r\n",
+      "Epoch [20/20], Step [900/938], Loss: 0.2933\r\n",
+      "Finished Training\r\n",
+      "Model saved to model.ckpt\r\n"
+     ]
+    }
+   ],
+   "source": [
+    "!python train.py "
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 10,
+   "id": "7b6a030c",
+   "metadata": {
+    "execution": {
+     "iopub.execute_input": "2026-03-03T17:19:56.415301Z",
+     "iopub.status.busy": "2026-03-03T17:19:56.414975Z",
+     "iopub.status.idle": "2026-03-03T17:19:56.421003Z",
+     "shell.execute_reply": "2026-03-03T17:19:56.420435Z"
+    },
+    "papermill": {
+     "duration": 0.018136,
+     "end_time": "2026-03-03T17:19:56.422401",
+     "exception": false,
+     "start_time": "2026-03-03T17:19:56.404265",
+     "status": "completed"
+    },
+    "tags": []
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Writing test.py\n"
+     ]
+    }
+   ],
+   "source": [
+    "%%writefile test.py\n",
+    "import torch\n",
+    "import torchvision\n",
+    "import torchvision.transforms as transforms\n",
+    "from model import SimpleCNN \n",
+    "def test():\n",
+    "    device = torch.device('cuda' if torch.cuda.is_available() else 'cpu') \n",
+    "\n",
+    "    transform = transforms.Compose([\n",
+    "        transforms.ToTensor(),\n",
+    "        transforms.Normalize((0.1307,), (0.3081,))\n",
+    "    ])\n",
+    "\n",
+    "    test_dataset = torchvision.datasets.MNIST(root='./data', \n",
+    "                                           train=False, \n",
+    "                                           transform=transform,  \n",
+    "                                           download=True)\n",
+    "\n",
+    "    test_loader = torch.utils.data.DataLoader(dataset=test_dataset, \n",
+    "                                               batch_size=1000, \n",
+    "                                               shuffle=True)\n",
+    "\n",
+    "    model = SimpleCNN().to(device)\n",
+    "    try : \n",
+    "        model.load_state_dict(torch.load('model.ckpt'))\n",
+    "        print('Successfully load checkpoint file')\n",
+    "    except FileNotFoundError: \n",
+    "        print('Error: model.ckpt not found run train.py ')\n",
+    "        return \n",
+    "    # this line make deterministic result for remove dropout including random shit\n",
+    "    model.eval()\n",
+    "    \n",
+    "    correct = 0\n",
+    "    total = 0\n",
+    "    \n",
+    "    # No gradient needed for testing, saves memory and computation\n",
+    "    with torch.no_grad():\n",
+    "        for images, labels in test_loader:\n",
+    "            images = images.to(device)\n",
+    "            labels = labels.to(device)\n",
+    "            \n",
+    "            outputs = model(images)\n",
+    "            _, predicted = torch.max(outputs.data, 1)\n",
+    "            \n",
+    "            total += labels.size(0)\n",
+    "            correct += (predicted == labels).sum().item()\n",
+    "\n",
+    "    print(f'Accuracy of the model on the 10000 test images: {100 * correct / total:.2f}%')\n",
+    "    \n",
+    "if __name__ == '__main__' : \n",
+    "    test() \n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 11,
+   "id": "87084078",
+   "metadata": {
+    "execution": {
+     "iopub.execute_input": "2026-03-03T17:19:56.443069Z",
+     "iopub.status.busy": "2026-03-03T17:19:56.442821Z",
+     "iopub.status.idle": "2026-03-03T17:20:02.295285Z",
+     "shell.execute_reply": "2026-03-03T17:20:02.294542Z"
+    },
+    "papermill": {
+     "duration": 5.864845,
+     "end_time": "2026-03-03T17:20:02.297017",
+     "exception": false,
+     "start_time": "2026-03-03T17:19:56.432172",
+     "status": "completed"
+    },
+    "tags": []
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Successfully load checkpoint file\r\n",
+      "Accuracy of the model on the 10000 test images: 92.56%\r\n"
+     ]
+    }
+   ],
+   "source": [
+    "!python test.py"
+   ]
   }
  ],
  "metadata": {
   "kaggle": {
-   "accelerator": "none",
+   "accelerator": "gpu",
    "dataSources": [],
    "dockerImageVersionId": 31286,
-   "isGpuEnabled": false,
+   "isGpuEnabled": true,
    "isInternetEnabled": true,
    "language": "python",
    "sourceType": "notebook"
@@ -126,14 +771,14 @@
   },
   "papermill": {
    "default_parameters": {},
-   "duration": 23.379773,
-   "end_time": "2026-03-03T14:46:06.389101",
+   "duration": 277.346402,
+   "end_time": "2026-03-03T17:20:03.426839",
    "environment_variables": {},
    "exception": null,
    "input_path": "__notebook__.ipynb",
    "output_path": "__notebook__.ipynb",
    "parameters": {},
-   "start_time": "2026-03-03T14:45:43.009328",
+   "start_time": "2026-03-03T17:15:26.080437",
    "version": "2.6.0"
   }
  },
